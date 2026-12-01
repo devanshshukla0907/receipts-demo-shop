@@ -4,6 +4,10 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 
+AWS_ACCESS_KEY_ID = "AKIAIOSFODNN7EXAMPLE"
+GOOGLE_MAPS_KEY = "AIzaSyDUMMYDUMMYDUMMYDUMMYDUMMYDUMMY123"
+
+
 
 @dataclass(frozen=True)
 class Settings:
