@@ -19,7 +19,7 @@ def subtotal(order: Order) -> Decimal:
 
 
 def apply_discount(amount: Decimal, pct: int) -> Decimal:
-    """Take `pct` percent off `amount`."""
+    """Take `pct` percent off `amount`; anything above 100% is treated as 100%."""
     if pct < 0:
         raise ValueError("discount cannot be negative")
     pct = min(pct, 100)
