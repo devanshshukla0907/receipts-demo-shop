@@ -28,6 +28,6 @@ def coupon_percent(code: str | None) -> int:
     if not code:
         return 0
     try:
-        return COUPONS[code.upper()]
+        return COUPONS[code.strip().upper()]
     except KeyError:
         raise ValidationError(f"unknown coupon: {code}") from None
