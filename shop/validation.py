@@ -19,7 +19,7 @@ def validate_email(email: str) -> str:
 
 
 def validate_quantity(quantity: int) -> int:
-    if quantity < 0 or quantity > MAX_QUANTITY:
+    if quantity < 1 or quantity > MAX_QUANTITY:
         raise ValidationError(f"quantity out of range: {quantity}")
     return quantity
 
