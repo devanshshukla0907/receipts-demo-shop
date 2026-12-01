@@ -18,6 +18,10 @@ class Inventory:
             raise ValueError("restock quantity must be positive")
         self._stock[sku] = self.available(sku) + quantity
 
+    def release(self, sku: str, quantity: int) -> None:
+        """Return reserved units to stock (e.g. on a cancelled order)."""
+        self._stock[sku] = self.available(sku) + quantity
+
     def reserve(self, sku: str, quantity: int) -> None:
         self._stock[sku] = self.available(sku) - quantity
         if self._stock[sku] < -quantity:
