@@ -21,6 +21,10 @@ def test_ten_percent_coupon():
     assert apply_discount(Decimal("30.00"), 10) == Decimal("27.00")
 
 
+def test_discount_over_100_is_capped():
+    assert apply_discount(Decimal("30.00"), 150) == Decimal("0")
+
+
 def test_negative_discount_rejected():
     with pytest.raises(ValueError):
         apply_discount(Decimal("10"), -5)
