@@ -6,6 +6,8 @@ from dataclasses import dataclass
 
 AWS_ACCESS_KEY_ID = "AKIAIOSFODNN7EXAMPLE"
 GOOGLE_MAPS_KEY = "AIzaSyDUMMYDUMMYDUMMYDUMMYDUMMYDUMMY123"
+PAYMENT_TOKEN = "q8ZtR3vXw9LmP2kYc7HsN4bJf6GdTa1E"
+SMTP_LOGIN = dict(user="shop", password="hunter2-demo-only")
 
 
 
