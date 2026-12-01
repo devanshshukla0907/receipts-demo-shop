@@ -19,6 +19,6 @@ class Inventory:
         self._stock[sku] = self.available(sku) + quantity
 
     def reserve(self, sku: str, quantity: int) -> None:
-        if quantity > self.available(sku):
-            raise OutOfStock(sku)
         self._stock[sku] = self.available(sku) - quantity
+        if self._stock[sku] < -quantity:
+            raise OutOfStock(sku)
