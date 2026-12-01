@@ -1,0 +1,15 @@
+[project]
+name = "shop"
+version = "0.3.0"
+description = "Small orders and invoicing API"
+requires-python = ">=3.10"
+dependencies = [
+    "flask>=3.0",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
