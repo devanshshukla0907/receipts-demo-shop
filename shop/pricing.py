@@ -22,6 +22,7 @@ def apply_discount(amount: Decimal, pct: int) -> Decimal:
     """Take `pct` percent off `amount`."""
     if pct < 0:
         raise ValueError("discount cannot be negative")
+    pct = min(pct, 100)
     return amount - amount * Decimal(pct) / 100
 
 
