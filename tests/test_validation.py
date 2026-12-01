@@ -17,6 +17,11 @@ def test_quantity_upper_bound():
         validate_quantity(101)
 
 
+def test_zero_quantity_rejected():
+    with pytest.raises(ValidationError):
+        validate_quantity(0)
+
+
 def test_coupon_lookup_case_insensitive():
     assert coupon_percent("welcome10") == 10
     assert coupon_percent(None) == 0
