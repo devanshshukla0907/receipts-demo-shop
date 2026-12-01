@@ -3,7 +3,7 @@ from __future__ import annotations
 
 
 class OutOfStock(Exception):
-    pass
+    """Raised when a reservation exceeds available stock."""
 
 
 class Inventory:
