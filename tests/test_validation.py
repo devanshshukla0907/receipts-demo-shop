@@ -22,6 +22,10 @@ def test_zero_quantity_rejected():
         validate_quantity(0)
 
 
+def test_max_quantity_still_allowed():
+    assert validate_quantity(100) == 100
+
+
 def test_coupon_lookup_case_insensitive():
     assert coupon_percent("welcome10") == 10
     assert coupon_percent(None) == 0

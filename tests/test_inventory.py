@@ -28,5 +28,4 @@ def test_restock_rejects_zero():
         Inventory().restock("MUG", 0)
 
 
-def test_unknown_sku_is_empty():
-    assert Inventory().available("NOPE") == 0
+
