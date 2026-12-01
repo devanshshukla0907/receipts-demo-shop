@@ -17,6 +17,10 @@ def test_quantity_upper_bound():
         validate_quantity(101)
 
 
+def test_coupon_ignores_surrounding_spaces():
+    assert coupon_percent("  spring25 ") == 25
+
+
 def test_coupon_lookup_case_insensitive():
     assert coupon_percent("welcome10") == 10
     assert coupon_percent(None) == 0
