@@ -3,7 +3,7 @@ from __future__ import annotations
 
 
 class OutOfStock(Exception):
-    pass
+    """Raised when a reservation exceeds available stock."""
 
 
 class Inventory:
@@ -18,7 +18,11 @@ class Inventory:
             raise ValueError("restock quantity must be positive")
         self._stock[sku] = self.available(sku) + quantity
 
+    def release(self, sku: str, quantity: int) -> None:
+        """Return reserved units to stock (e.g. on a cancelled order)."""
+        self._stock[sku] = self.available(sku) + quantity
+
     def reserve(self, sku: str, quantity: int) -> None:
-        if quantity > self.available(sku):
-            raise OutOfStock(sku)
         self._stock[sku] = self.available(sku) - quantity
+        if self._stock[sku] < -quantity:
+            raise OutOfStock(sku)
